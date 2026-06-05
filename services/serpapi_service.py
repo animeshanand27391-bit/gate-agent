@@ -4,9 +4,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-def search_flights(origin: str, destination: str, date: str, adults: int = 1) -> list:
+def search_flights(origin: str, destination: str, date: str, adults: int = 1, return_date: str = None) -> list:
     """Search flights using SerpApi Google Flights engine."""
-    
+
     api_key = os.getenv("SERPAPI_API_KEY")
     if not api_key:
         raise ValueError("SERPAPI_API_KEY not found in .env")
@@ -16,12 +16,15 @@ def search_flights(origin: str, destination: str, date: str, adults: int = 1) ->
         "departure_id": origin.upper(),
         "arrival_id": destination.upper(),
         "outbound_date": date,
-        "type": "2",          # one way
+        "type": "1" if return_date else "2",
         "currency": "USD",
         "hl": "en",
         "adults": adults,
         "api_key": api_key
     }
+
+    if return_date:
+        params["return_date"] = return_date
 
     search = GoogleSearch(params)
     results = search.get_dict()

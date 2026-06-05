@@ -52,8 +52,9 @@ def main() -> None:
 
     while True:
         query = Prompt.ask(
-            "[bold yellow]Enter your flight query[/bold yellow] "
-            "(e.g. cheapest flight from JFK to London on 2026-08-01)"
+            "[bold yellow]Enter your flight query[/bold yellow]\n"
+            "  One way:    cheapest flight from SEA to AMS on 2026-06-30\n"
+            "  Round trip: round trip from SEA to AMS on 2026-06-30 returning 2026-07-15"
         ).strip()
 
         if not query:

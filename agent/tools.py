@@ -5,8 +5,9 @@ from services.serpapi_service import search_flights as _search_flights
 
 def _search_flights_tool(query: str) -> str:
     """
-    Expects a JSON string with keys: origin, destination, date, and optionally adults.
+    Expects a JSON string with keys: origin, destination, date, and optionally adults, return_date.
     Example: {"origin": "JFK", "destination": "LHR", "date": "2026-08-01"}
+    Round trip: {"origin": "JFK", "destination": "LHR", "date": "2026-08-01", "return_date": "2026-08-15"}
     """
     try:
         params = json.loads(query)
@@ -17,12 +18,13 @@ def _search_flights_tool(query: str) -> str:
     destination = params.get("destination")
     date = params.get("date")
     adults = params.get("adults", 1)
+    return_date = params.get("return_date")
 
     if not all([origin, destination, date]):
         return "Error: origin, destination, and date are required."
 
     try:
-        flights = _search_flights(origin, destination, date, adults)
+        flights = _search_flights(origin, destination, date, adults, return_date)
     except Exception as e:
         return f"Error searching flights: {e}"
 
@@ -76,8 +78,9 @@ search_flights_tool = Tool(
     description=(
         "Search for available flights. "
         "Input must be a JSON string with keys: origin (IATA code), destination (IATA code), "
-        "date (YYYY-MM-DD format), and optionally adults (integer). "
-        'Example: {"origin": "JFK", "destination": "LHR", "date": "2026-08-01"}'
+        "date (YYYY-MM-DD format), and optionally adults (integer) and return_date (YYYY-MM-DD, for round trips). "
+        'One way example: {"origin": "JFK", "destination": "LHR", "date": "2026-08-01"} '
+        'Round trip example: {"origin": "JFK", "destination": "LHR", "date": "2026-08-01", "return_date": "2026-08-15"}'
     ),
 )
 
