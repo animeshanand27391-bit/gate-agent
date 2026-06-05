@@ -1,0 +1,6 @@
+langchain
+langchain-anthropic
+langchain-community
+google-search-results
+python-dotenv
+rich
